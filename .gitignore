@@ -11,3 +11,4 @@ pnpm-lock.yaml
 out/
 build/
 dist/
+android/

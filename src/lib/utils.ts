@@ -259,7 +259,7 @@ export function buildWeightChartData(
     .sort((a, b) => a.date.localeCompare(b.date));
 
   if (weightData.length < 2) {
-    return { actual: weightData.map((e) => ({ date: formatShortDate(e.date), weight: e.weight ?? e.bodyWeight ?? null })) };
+    return { actual: weightData.map((e) => ({ date: formatShortDate(e.date), weight: e.bodyWeight ?? null })) };
   }
 
   // Build regression for projection

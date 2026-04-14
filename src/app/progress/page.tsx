@@ -72,8 +72,8 @@ export default function ProgressPage() {
 
   const trendColor =
     exerciseProgress?.trend === 'improving' ? 'var(--success)'
-    : exerciseProgress?.trend === 'declining' ? 'var(--danger)'
-    : 'var(--warning)';
+      : exerciseProgress?.trend === 'declining' ? 'var(--danger)'
+        : 'var(--warning)';
 
   // Weight / goal logic
   const goalWeight = settings?.goalWeight;
@@ -150,9 +150,9 @@ export default function ProgressPage() {
                 <Tooltip
                   contentStyle={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '12px' }}
                   labelStyle={{ color: 'var(--text-secondary)' }}
-                  formatter={(value: number | null, name: string) => {
-                    if (value == null) return [null, name];
-                    return [`${value} kg`, name === 'weight' ? 'Actual' : 'Projected'];
+                  formatter={(value) => {
+                    if (value == null) return ['', ''];
+                    return [`${value} kg`, String(value)];
                   }}
                 />
                 {/* Goal weight reference line */}
